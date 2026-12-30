@@ -403,7 +403,9 @@ async def game_watch(ctx: Pikmin2Context):
             ctx.death_link = int(data["death_link"])
             if (ctx.death_link != 0):
                 ctx.tags.add("DeathLink")
-            
+
+            env = os.environ.copy()
+            env.pop("LD_LIBRARY_PATH", None)
             subprocess.Popen([ctx.dolphin_executable_path, f"--exec={ctx.game_path}"])
             while not dolphin_memory_engine.is_hooked():
                 logger.info("Attempting to hook to Dolphin.")
