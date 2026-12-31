@@ -406,7 +406,7 @@ async def game_watch(ctx: Pikmin2Context):
 
             env = os.environ.copy()
             env.pop("LD_LIBRARY_PATH", None)
-            subprocess.Popen([ctx.dolphin_executable_path, f"--exec={ctx.game_path}"])
+            subprocess.Popen([ctx.dolphin_executable_path, f"--exec={ctx.game_path}"], env=env)
             while not dolphin_memory_engine.is_hooked():
                 logger.info("Attempting to hook to Dolphin.")
                 dolphin_memory_engine.hook()
